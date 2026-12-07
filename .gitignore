@@ -43,3 +43,4 @@ install_manifest.txt
 *.user
 .npmrc
 dist/
+node_modules/
