@@ -46,5 +46,8 @@
   "bugs": {
     "url": "https://github.com/songsterr/fluidsynth-emscripten/issues"
   },
-  "homepage": "https://github.com/songsterr/fluidsynth-emscripten#readme"
+  "homepage": "https://github.com/songsterr/fluidsynth-emscripten#readme",
+  "devDependencies": {
+    "@songsterr/packages": "1.2.0"
+  }
 }

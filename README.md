@@ -24,7 +24,11 @@ npm install @songsterr/fluidsynth-emscripten   # @songsterr scope resolves to np
 
 ## CI
 
-Builderr (`.builderr.yml`) runs on every push: fluidsynth's own `make check` natively, and the full wasm build with `dist/` attached as artifacts, then `test/wasm/smoke.mjs` loads every variant the way consumers do (exports, sf2/sf3 loading, rendering, callbacks, the MIDI player). A push to `main` also publishes that CI-built `dist/` as `@songsterr/fluidsynth-emscripten` to `npm.terra.songsterr.com`, unless `package.json`'s version is already there — bump `version` to release.
+Builderr (`.builderr.yml`) runs on every push: fluidsynth's own `make check` natively, and the full wasm build with `dist/` attached as artifacts, then `test/wasm/smoke.mjs` loads every variant the way consumers do (exports, sf2/sf3 loading, rendering, callbacks, the MIDI player). The same workflow publishes that CI-built `dist/` as `@songsterr/fluidsynth-emscripten` (see Releasing).
+
+## Releasing
+
+CI is the only publisher; nobody runs `npm publish` by hand. The version in `package.json` is the release: raise it in the pull request that changes the package (`npx packages bump` raises a patch; raise a minor or major by hand), and merging to `main` publishes it with dist-tag `latest`. On a feature branch the `packages` step, after the wasm build, fails when the packed `dist/` or the consumer-visible fields of `package.json` differ from the published version; CI's wasm build is reproducible, so an unchanged tree packs to the published bytes. A local Docker build compiles under other paths, which the debug variants embed, so `packages check` is meaningful in CI only. A feature branch never publishes a final: a commit with the trailer `Publish-Betas: yes` makes CI publish `x.y.z-<branch>.N` under dist-tag `beta-<branch>`. The tool is [`@songsterr/packages`](https://github.com/songsterr/builderr/tree/main/packages/packages#readme).
 
 ## Build with Docker (enikey87)
 

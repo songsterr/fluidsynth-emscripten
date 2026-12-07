@@ -16,7 +16,10 @@ workflows:
         - cmake -S . -B build-native -DCMAKE_BUILD_TYPE=Release -Denable-oss=off -Denable-network=off
         - s=0; make -C build-native -j4 check > /var/www/check-output.txt 2>&1 || s=$?; tail -n 120 /var/www/check-output.txt; { echo '```'; grep -E "tests (passed|failed)|\*\*\*|The following tests FAILED|error:|Error [0-9]" -A12 /var/www/check-output.txt | head -80 || true; echo '```'; } > /var/www/check.md; exit $s
         artifacts: ${stepName}.md
+  # Build workflow - builds dist/ and publishes it; CI is the only publisher of the package (README.md, CI).
+  # One run at a time across branches, so a publish always sees the betas and finals of the one before it.
   build:
+    concurrency: "publish-${repository}"
     when:
       event: push
     pipeline:
@@ -38,9 +41,37 @@ workflows:
         image: node:22-slim
         commands:
         - node test/wasm/smoke.mjs
-      publish:
+      # feature/*: betas, only when the pushed commit carries the line "Publish-Betas: yes". Before the
+      # `packages` check, so a branch that changed the package without a version bump still gets its beta
+      # (the next patch until you bump), as the tool's betas rule promises.
+      betas:
+        when:
+          branch: feature/*
+        image: hub-eu.terra.songsterr.com/builderr-npm-26-slim
+        artifacts: ${stepName}.md
+        commands:
+        # The image has no git; --when-requested reads the pushed commit's Publish-Betas line.
+        - apt-get update -qq >/dev/null && apt-get install -y -qq --no-install-recommends git >/dev/null
+        - git config --global --add safe.directory '*'
+        - npm ci --audit false --fund false
+        - npx packages publish --when-requested --report /var/www/betas.md
+      # The tarball is the dist/ the wasm step built: CI's build is byte-for-byte reproducible, so a changed
+      # package (sources or package.json) needs a new version above the highest published one.
+      packages:
+        when:
+          branch: feature/*
+        # Image built from https://github.com/songsterr/builderr-npm-26-slim; it carries pnpm, which the tool packs and publishes with
+        image: hub-eu.terra.songsterr.com/builderr-npm-26-slim
+        artifacts: ${stepName}.md
+        commands:
+        - npm ci --audit false --fund false
+        - npx packages check --report /var/www/packages.md
+      # main: the version in package.json when the registry lacks it, with dist-tag latest
+      finals:
         when:
           branch: main
-        image: hub-eu.terra.songsterr.com/builderr-npm-24-slim
+        image: hub-eu.terra.songsterr.com/builderr-npm-26-slim
+        artifacts: ${stepName}.md
         commands:
-        - ./publish.sh
+        - npm ci --audit false --fund false
+        - npx packages publish --report /var/www/finals.md
