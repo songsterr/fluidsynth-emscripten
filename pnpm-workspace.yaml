@@ -1,0 +1,6 @@
+# pnpm settings (pnpm 11 reads them only from here). The repository is its one package (no `packages` list).
+
+# Internal packages come from the trusted npm.terra.songsterr.com registry,
+# so they are exempt from the minimumReleaseAge supply-chain delay.
+minimumReleaseAgeExclude:
+  - '@songsterr/*'

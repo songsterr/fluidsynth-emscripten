@@ -1,0 +1,33 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    devDependencies:
+      '@songsterr/packages':
+        specifier: 1.2.0
+        version: 1.2.0
+
+packages:
+
+  '@songsterr/packages@1.2.0':
+    resolution: {integrity: sha512-os5rj7EBJ/gyrxYXg840hIZR9DXrTvat1lJZNAD2XQtJRK9R/fwlaag7AKcUEuYQodAsKLCCTiBfqN+KaOjNvw==}
+    engines: {node: '>=22.0.0'}
+    hasBin: true
+
+  typescript@5.9.3:
+    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
+snapshots:
+
+  '@songsterr/packages@1.2.0':
+    dependencies:
+      typescript: 5.9.3
+
+  typescript@5.9.3: {}
