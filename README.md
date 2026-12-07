@@ -19,7 +19,7 @@ Prerequisites (Debian/Ubuntu): `git python3 wget xz-utils cmake make pkg-config 
 ## Install
 
 ```shell
-npm install @songsterr/fluidsynth-emscripten   # @songsterr scope resolves to npm.terra.songsterr.com
+pnpm add @songsterr/fluidsynth-emscripten   # @songsterr scope resolves to npm.terra.songsterr.com
 ```
 
 ## CI
@@ -28,7 +28,7 @@ Builderr (`.builderr.yml`) runs on every push: fluidsynth's own `make check` nat
 
 ## Releasing
 
-CI is the only publisher; nobody runs `npm publish` by hand. The version in `package.json` is the release: raise it in the pull request that changes the package (`npx packages bump` raises a patch; raise a minor or major by hand), and merging to `main` publishes it with dist-tag `latest`. On a feature branch the `packages` step, after the wasm build, fails when the packed `dist/` or the consumer-visible fields of `package.json` differ from the published version; CI's wasm build is reproducible, so an unchanged tree packs to the published bytes. A local Docker build compiles under other paths, which the debug variants embed, so `packages check` is meaningful in CI only. A feature branch never publishes a final: a commit with the trailer `Publish-Betas: yes` makes CI publish `x.y.z-<branch>.N` under dist-tag `beta-<branch>`. The tool is [`@songsterr/packages`](https://github.com/songsterr/builderr/tree/main/packages/packages#readme).
+CI is the only publisher; nobody runs `pnpm publish` by hand. The version in `package.json` is the release: raise it in the pull request that changes the package (`pnpm exec packages bump` raises a patch; raise a minor or major by hand), and merging to `main` publishes it with dist-tag `latest`. On a feature branch the `packages` step, after the wasm build, fails when the packed `dist/` or the consumer-visible fields of `package.json` differ from the published version; CI's wasm build is reproducible, so an unchanged tree packs to the published bytes. A local Docker build compiles under other paths, which the debug variants embed, so `packages check` is meaningful in CI only. A feature branch never publishes a final: a commit with the trailer `Publish-Betas: yes` makes CI publish `x.y.z-<branch>.N` under dist-tag `beta-<branch>`. The tool is [`@songsterr/packages`](https://github.com/songsterr/builderr/tree/main/packages/packages#readme).
 
 ## Build with Docker (enikey87)
 

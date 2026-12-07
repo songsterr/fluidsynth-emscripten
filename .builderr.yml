@@ -38,7 +38,7 @@ workflows:
         - cp -r dist /var/www/
         - ls -l dist | awk -v link="$BUILDERR_ARTIFACTS_LINK" 'NR>1 {printf "- [%s](%s/dist/%s) %d bytes\n", $9, link, $9, $5}' > /var/www/wasm.md
       smoke:
-        image: node:22-slim
+        image: node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389
         commands:
         - node test/wasm/smoke.mjs
       # feature/*: betas, only when the pushed commit carries the line "Publish-Betas: yes". Before the
@@ -53,8 +53,9 @@ workflows:
         # The image has no git; --when-requested reads the pushed commit's Publish-Betas line.
         - apt-get update -qq >/dev/null && apt-get install -y -qq --no-install-recommends git >/dev/null
         - git config --global --add safe.directory '*'
-        - npm ci --audit false --fund false
-        - npx packages publish --when-requested --report /var/www/betas.md
+        - npm i -g pnpm@11.29.0
+        - pnpm install --frozen-lockfile
+        - pnpm exec packages publish --when-requested --report /var/www/betas.md
       # The tarball is the dist/ the wasm step built: CI's build is byte-for-byte reproducible, so a changed
       # package (sources or package.json) needs a new version above the highest published one.
       packages:
@@ -64,8 +65,9 @@ workflows:
         image: hub-eu.terra.songsterr.com/builderr-npm-26-slim
         artifacts: ${stepName}.md
         commands:
-        - npm ci --audit false --fund false
-        - npx packages check --report /var/www/packages.md
+        - npm i -g pnpm@11.29.0
+        - pnpm install --frozen-lockfile
+        - pnpm exec packages check --report /var/www/packages.md
       # main: the version in package.json when the registry lacks it, with dist-tag latest
       finals:
         when:
@@ -73,5 +75,6 @@ workflows:
         image: hub-eu.terra.songsterr.com/builderr-npm-26-slim
         artifacts: ${stepName}.md
         commands:
-        - npm ci --audit false --fund false
-        - npx packages publish --report /var/www/finals.md
+        - npm i -g pnpm@11.29.0
+        - pnpm install --frozen-lockfile
+        - pnpm exec packages publish --report /var/www/finals.md
