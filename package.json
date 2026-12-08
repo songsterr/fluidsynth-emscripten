@@ -48,7 +48,7 @@
   },
   "homepage": "https://github.com/songsterr/fluidsynth-emscripten#readme",
   "devDependencies": {
-    "@songsterr/packages": "1.2.0"
+    "@songsterr/packages": "1.4.0"
   },
   "packageManager": "pnpm@11.29.0"
 }
