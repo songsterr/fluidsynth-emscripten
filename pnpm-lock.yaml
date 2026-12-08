@@ -6,28 +6,4 @@ settings:
 
 importers:
 
-  .:
-    devDependencies:
-      '@songsterr/packages':
-        specifier: 1.4.0
-        version: 1.4.0
-
-packages:
-
-  '@songsterr/packages@1.4.0':
-    resolution: {integrity: sha512-LBhHl0zKVQ63F4BVomXCb57L3yw6jI5L+l7ijEaBXeCSeQ1XdByVWWxVKWGi5d6IZlJApByetPxF+mYHIpSlQw==}
-    engines: {node: '>=22.0.0'}
-    hasBin: true
-
-  typescript@5.9.3:
-    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
-    engines: {node: '>=14.17'}
-    hasBin: true
-
-snapshots:
-
-  '@songsterr/packages@1.4.0':
-    dependencies:
-      typescript: 5.9.3
-
-  typescript@5.9.3: {}
+  .: {}
