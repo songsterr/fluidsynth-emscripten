@@ -57,7 +57,7 @@ workflows:
         - git config --global --add safe.directory '*'
         - npm i -g pnpm@11.29.0
         - pnpm install --frozen-lockfile
-        - pnpm exec packages publish --when-requested --report /var/www/betas.md
+        - packages publish --when-requested --report /var/www/betas.md
       # The tarball is the dist/ the wasm step built: CI's build is byte-for-byte reproducible, so a changed
       # package (sources or package.json) needs a new version above the highest published one.
       packages:
@@ -69,7 +69,7 @@ workflows:
         commands:
         - npm i -g pnpm@11.29.0
         - pnpm install --frozen-lockfile
-        - pnpm exec packages check --report /var/www/packages.md
+        - packages check --report /var/www/packages.md
       # main: the version in package.json when the registry lacks it, with dist-tag latest
       finals:
         when:
@@ -79,4 +79,4 @@ workflows:
         commands:
         - npm i -g pnpm@11.29.0
         - pnpm install --frozen-lockfile
-        - pnpm exec packages publish --report /var/www/finals.md
+        - packages publish --report /var/www/finals.md
