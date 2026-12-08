@@ -9,13 +9,13 @@ importers:
   .:
     devDependencies:
       '@songsterr/packages':
-        specifier: 1.2.0
-        version: 1.2.0
+        specifier: 1.4.0
+        version: 1.4.0
 
 packages:
 
-  '@songsterr/packages@1.2.0':
-    resolution: {integrity: sha512-os5rj7EBJ/gyrxYXg840hIZR9DXrTvat1lJZNAD2XQtJRK9R/fwlaag7AKcUEuYQodAsKLCCTiBfqN+KaOjNvw==}
+  '@songsterr/packages@1.4.0':
+    resolution: {integrity: sha512-LBhHl0zKVQ63F4BVomXCb57L3yw6jI5L+l7ijEaBXeCSeQ1XdByVWWxVKWGi5d6IZlJApByetPxF+mYHIpSlQw==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
@@ -26,7 +26,7 @@ packages:
 
 snapshots:
 
-  '@songsterr/packages@1.2.0':
+  '@songsterr/packages@1.4.0':
     dependencies:
       typescript: 5.9.3
 
